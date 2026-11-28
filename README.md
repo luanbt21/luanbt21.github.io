@@ -70,7 +70,7 @@ _[Lyrax](#lyrax-technology-jsc) · May 2026 – Present_
 
 Handball video analysis platform that turns events from computer vision, speech-to-text, hotkeys and button maps into statistics, tactical insights and video highlights.
 
-**Stack:** [FastAPI](https://fastapi.tiangolo.com/), [TanStack Router](https://tanstack.com/router), [TanStack Query](https://tanstack.com/query), [AWS Lambda](https://aws.amazon.com/lambda/), [S3](https://aws.amazon.com/s3/), [SQS](https://aws.amazon.com/sqs/), [DynamoDB](https://aws.amazon.com/dynamodb/), [Go](https://go.dev/), [FFmpeg](https://ffmpeg.org/), LLM
+**Stack:** FastAPI, TanStack Router, TanStack Query, AWS Lambda, S3, SQS, DynamoDB, Go, FFmpeg, LLM
 
 - Designed the event ingestion flow (SQS → Lambda → DynamoDB) that merges automatic and manual inputs into one match timeline, queuing bursts during live matches instead of losing events.
 - Built statistics, win-rate prediction and LLM-written match summaries shown in interactive charts.
@@ -82,7 +82,7 @@ _[CMC Global](#cmc-global-company-limited) · Jul 2022 – Oct 2023_ · [Product
 
 Merchant wallet for Malaysian SMEs accepting payments from DuitNow, e-wallets, local banks and Tap-to-Phone.
 
-**Stack:** [Go](https://go.dev/), [Gin](https://gin-gonic.com/), [NestJS](https://nestjs.com/), [PostgreSQL](https://www.postgresql.org/), [Kafka](https://kafka.apache.org/), [AWS](https://aws.amazon.com/), [Kubernetes](https://kubernetes.io/)
+**Stack:** Go, Gin, NestJS, PostgreSQL, Kafka, AWS, Kubernetes
 
 - Integrated Paynet (DuitNow) and Gkash gateways so merchants accept payments from other wallets and local banks through one payment link.
 
@@ -92,7 +92,7 @@ _[Swantech](#swantech-technology-jsc) · Mar 2025 – May 2026_
 
 Modular platform for universities and academies covering lecturers, students, training, research and equipment; each school deploys only the modules it needs.
 
-**Stack:** [TypeScript](https://www.typescriptlang.org/), [HonoJS](https://hono.dev/), [Next.js](https://nextjs.org/), [Prisma](https://www.prisma.io/), [PostgreSQL](https://www.postgresql.org/), [Redis](https://redis.io/), [Kafka](https://kafka.apache.org/)
+**Stack:** TypeScript, HonoJS, Next.js, Prisma, PostgreSQL, Redis, Kafka
 
 - Built a graduation-audit rules engine that checks credits and requirements automatically, replacing manual review by academic staff.
 - Designed a modular RBAC system covering lecturers, students and admins across all modules.
@@ -103,7 +103,7 @@ _Freelance · Aug 2025 – Oct 2025_
 
 Backend that receives image orders, validates and processes images, and updates order status.
 
-**Stack:** [Rust](https://www.rust-lang.org/), [NATS](https://nats.io/)
+**Stack:** Rust, NATS
 
 - Built a Rust pipeline for concurrent upload, resize and watermarking with low, steady memory use under concurrent load.
 - Queued jobs through NATS so peak order volumes are buffered instead of dropped.

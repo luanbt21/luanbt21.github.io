@@ -39,8 +39,11 @@
 		if (!buttonRef) return;
 
 		// Check if View Transition API is supported
-		if (!document.startViewTransition) {
-			// Fallback for browsers that don't support View Transition API
+		if (
+			!document.startViewTransition ||
+			window.matchMedia("(prefers-reduced-motion: reduce)").matches
+		) {
+			// No View Transition API, or the visitor asked for less motion
 			toggleMode();
 			return;
 		}
@@ -75,6 +78,7 @@
 
 <button
 	bind:this={buttonRef}
+	type="button"
 	onclick={toggleTheme}
 	class={cn(className)}
 	{...props}
