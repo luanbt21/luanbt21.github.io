@@ -1,0 +1,62 @@
+// Official site of each tool or technology shown as a tag. Tags that are not listed here
+// (practices such as "TDD" or "Code review") render as plain text.
+export const techLinks: Record<string, string> = {
+  "Amazon S3": "https://aws.amazon.com/s3/",
+  AWS: "https://aws.amazon.com/",
+  "AWS Lambda": "https://aws.amazon.com/lambda/",
+  "AWS SQS": "https://aws.amazon.com/sqs/",
+  Bun: "https://bun.sh/",
+  "Cloudflare D1": "https://developers.cloudflare.com/d1/",
+  "Cloudflare Pages": "https://pages.cloudflare.com/",
+  DataDog: "https://www.datadoghq.com/",
+  Docker: "https://www.docker.com/",
+  "Docker Compose": "https://docs.docker.com/compose/",
+  DynamoDB: "https://aws.amazon.com/dynamodb/",
+  Echo: "https://echo.labstack.com/",
+  FastAPI: "https://fastapi.tiangolo.com/",
+  FFmpeg: "https://ffmpeg.org/",
+  Gin: "https://gin-gonic.com/",
+  "GitHub Actions": "https://github.com/features/actions",
+  Go: "https://go.dev/",
+  Helm: "https://helm.sh/",
+  HonoJS: "https://hono.dev/",
+  Jenkins: "https://www.jenkins.io/",
+  Kafka: "https://kafka.apache.org/",
+  Kubernetes: "https://kubernetes.io/",
+  MongoDB: "https://www.mongodb.com/",
+  NATS: "https://nats.io/",
+  NestJS: "https://nestjs.com/",
+  "Next.js": "https://nextjs.org/",
+  "Node.js": "https://nodejs.org/",
+  OpenTelemetry: "https://opentelemetry.io/",
+  pnpm: "https://pnpm.io/",
+  PostgreSQL: "https://www.postgresql.org/",
+  "PostgreSQL (schema design, indexing)": "https://www.postgresql.org/",
+  Prisma: "https://www.prisma.io/",
+  Python: "https://www.python.org/",
+  Redis: "https://redis.io/",
+  Ruff: "https://docs.astral.sh/ruff/",
+  Rust: "https://www.rust-lang.org/",
+  S3: "https://aws.amazon.com/s3/",
+  SQS: "https://aws.amazon.com/sqs/",
+  "SVG Paths": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths",
+  SvelteKit: "https://svelte.dev/docs/kit",
+  TailwindCSS: "https://tailwindcss.com/",
+  "TanStack Query": "https://tanstack.com/query",
+  "TanStack Router": "https://tanstack.com/router",
+  Turborepo: "https://turborepo.com/",
+  TypeORM: "https://typeorm.io/",
+  TypeScript: "https://www.typescriptlang.org/",
+  uv: "https://docs.astral.sh/uv/",
+};
+
+// A company is linked only once its website is confirmed.
+export const companyLinks: Record<string, string> = {
+  "CMC Global": "https://cmcglobal.com.vn/",
+  Lyrax: "https://www.lyraxgroup.com/",
+  Swantech: "https://swantech.vn/",
+};
+
+export const projectLinks: Record<string, string> = {
+  "Online Payment (Boost Malaysia)": "https://myboost.co/business/boost-merchant-wallet",
+};

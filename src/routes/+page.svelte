@@ -1,5 +1,6 @@
 <script lang="ts">
 	import AuroraText from "$lib/components/magic/aurora-text/aurora-text.svelte";
+	import { companyLinks, projectLinks, techLinks } from "$lib/links";
 	import { onMount } from "svelte";
 
 	// State for the scroll-driven SVG line
@@ -67,65 +68,176 @@
 		};
 	});
 
-	// Projects Data
-	const projects = [
+	// In-page anchors of the highlight project and work experience cards
+	const slug = (text: string) =>
+		text
+			.toLowerCase()
+			.replace(/[^a-z0-9]+/g, "-")
+			.replace(/^-|-$/g, "");
+	const projectId = (title: string) => `project-${slug(title)}`;
+	const jobId = (org: string) => `job-${slug(org)}`;
+
+	const sideProjectTags = [
+		"SvelteKit",
+		"SVG Paths",
+		"TailwindCSS",
+		"Cloudflare Pages",
+		"Cloudflare D1",
+	];
+
+	// Work Experience Data (newest first)
+	const jobs = [
 		{
-			title: "Academy School Management",
-			period: "Mar 2025 – May 2026",
-			desc: "Platform for administrative and academic management (lecturers, training progress, scientific research, equipment).",
-			responsibilities: [
-				"Digitized complex academic workflows including course registration and thesis validation.",
-				"Engineered an automated graduation auditing engine reducing administrative overhead.",
-				"Designed a modular RBAC (Role-Based Access Control) security model.",
+			role: "Full Stack Engineer (Team Lead)",
+			company: "Lyrax Technology JSC",
+			org: "Lyrax",
+			period: "May 2026 – Present",
+			highlight: "Sport Analysis Platform",
+			bullets: [
+				"Designed a serverless architecture on AWS (Lambda, S3, SQS, DynamoDB) and estimated build effort and monthly cloud cost before development, choosing pay-per-use services so cost grows only with the number of matches processed.",
+				"Led 3 developers: split work into tasks, reviewed every pull request and reported milestones to stakeholders.",
+				"Set up the Python toolchain (uv, ruff) and an AI-agent workflow for spec analysis, code generation and tests, so lint, format and test checks run on every commit.",
 			],
 			tags: [
-				"Turbo Monorepo",
+				"AWS Lambda",
+				"S3",
+				"SQS",
+				"DynamoDB",
+				"Python",
+				"uv",
+				"Ruff",
+				"AI Agents",
+			],
+		},
+		{
+			role: "Backend Engineer (Team Lead)",
+			company: "Swantech Technology JSC",
+			org: "Swantech",
+			period: "Mar 2025 – May 2026",
+			highlight: "Academy School Management",
+			bullets: [
+				"Designed a TypeScript monorepo (Turborepo, pnpm, Bun, HonoJS, Prisma) with shared types across 4 core services (training management, question bank, student portal, records management) and several satellite services, so API contract changes fail at compile time instead of in production.",
+				"Designed a PostgreSQL schema of ~200 tables (core entities and relations) with Prisma, adding indexes on the main query paths.",
+				"Turned academic processes into technical specs with Product Owners and led a 3-person team to deliver them on schedule.",
+			],
+			tags: [
+				"TypeScript",
+				"Turborepo",
+				"pnpm",
 				"Bun",
 				"HonoJS",
-				"NextJS",
 				"Prisma",
 				"PostgreSQL",
 			],
 		},
 		{
-			title: "Order Image Processing Service",
-			period: "Aug 2025 – Oct 2025",
-			desc: "High-concurrency pipeline managing the lifecycle of image-based orders (upload, watermark, resize).",
-			responsibilities: [
-				"Built a Rust processing pipeline to minimize memory usage during concurrent watermark injection.",
-				"Integrated NATS message queuing to guarantee image processing tasks during peak traffic.",
+			role: "Full Stack Engineer",
+			company: "Song Phan Technology JSC",
+			org: "Song Phan",
+			period: "Nov 2023 – Feb 2025",
+			bullets: [
+				"Built REST APIs in NestJS and Go (Gin) with request-context middleware that traces every request end to end.",
+				"Built a Kafka-based event pipeline that tracks goods movement and stock levels in real time across multiple warehouses.",
+				"Introduced TDD and kept unit/E2E coverage above 80% on core modules.",
+				"Built an online exam platform with real-time progress tracking and randomized question sets to prevent cheating.",
 			],
-			tags: ["Rust", "NATS Queue", "Docker", "Microservices", "Concurrency"],
+			tags: ["NestJS", "Go", "Gin", "Kafka", "TDD"],
 		},
 		{
-			title: "Online Test",
-			period: "Nov 2024 – Feb 2025",
-			desc: "Platform supporting customizable exams, time limits, auto-grading, and analytics.",
-			responsibilities: [
-				"Engineered real-time exam progress tracker and cheating prevention protocols.",
-				"Designed a randomized question bank generator with strict categorization.",
+			role: "Backend Developer",
+			company: "CMC Global Company Limited",
+			org: "CMC Global",
+			period: "Jun 2022 – Oct 2023",
+			highlight: "Online Payment (Boost Malaysia)",
+			bullets: [
+				"Rewrote synchronous legacy jobs as Go worker pools, so jobs run in parallel and no longer block API requests.",
+				"Traced production incidents through DataDog and OpenTelemetry to their root cause and fixed them at the source so the same issues did not come back.",
+				"Deployed services to AWS on Kubernetes with Helm and Jenkins, using health checks and rolling updates for zero-downtime releases.",
 			],
-			tags: ["NestJS", "NextJS", "PostgreSQL", "WebSockets", "Redis"],
+			tags: [
+				"Go",
+				"DataDog",
+				"OpenTelemetry",
+				"AWS",
+				"Kubernetes",
+				"Helm",
+				"Jenkins",
+			],
 		},
+	];
+
+	// Projects Data
+	const projects = [
 		{
-			title: "Warehouse Management",
-			period: "Nov 2023 – Oct 2024",
-			desc: "Asynchronous logistics management hub tracking import/export movements and stock levels.",
+			title: "Sport Analysis Platform",
+			org: "Lyrax",
+			period: "May 2026 – Present",
+			desc: "Handball video analysis platform that turns events from computer vision, speech-to-text, hotkeys and button maps into statistics, tactical insights and video highlights.",
 			responsibilities: [
-				"Architected event-driven listeners to handle goods dispatch logs and maintenance hooks.",
-				"Optimized queries to update real-time stock levels across multi-site warehouses.",
+				"Designed the event ingestion flow (SQS → Lambda → DynamoDB) that merges automatic and manual inputs into one match timeline, queuing bursts during live matches instead of losing events.",
+				"Built statistics, win-rate prediction and LLM-written match summaries shown in interactive charts.",
+				"Built a Go + FFmpeg highlight export service that reads only the needed byte ranges from S3 instead of downloading full match videos.",
 			],
-			tags: ["Go", "Gin", "Kafka", "Prisma", "PostgreSQL", "Redis"],
+			tags: [
+				"FastAPI",
+				"TanStack Router",
+				"TanStack Query",
+				"AWS Lambda",
+				"S3",
+				"SQS",
+				"DynamoDB",
+				"Go",
+				"FFmpeg",
+				"LLM",
+			],
 		},
 		{
 			title: "Online Payment (Boost Malaysia)",
+			org: "CMC Global",
 			period: "Jul 2022 – Oct 2023",
-			desc: "Digital wallet solution for Malaysian merchants to receive cross-app e-wallet and bank payments.",
+			desc: "Merchant wallet for Malaysian SMEs accepting payments from DuitNow, e-wallets, local banks and Tap-to-Phone.",
 			responsibilities: [
-				"Integrated third-party payment gateways (Paynet, Gkash).",
-				"Ensured high availability and PCI compliance metrics during transaction processing.",
+				"Integrated Paynet (DuitNow) and Gkash gateways so merchants accept payments from other wallets and local banks through one payment link.",
 			],
-			tags: ["Go", "NestJS", "TypeORM", "AWS", "Docker", "Kafka"],
+			tags: [
+				"Go",
+				"Gin",
+				"NestJS",
+				"PostgreSQL",
+				"Kafka",
+				"AWS",
+				"Kubernetes",
+			],
+		},
+		{
+			title: "Academy School Management",
+			org: "Swantech",
+			period: "Mar 2025 – May 2026",
+			desc: "Modular platform for universities and academies covering lecturers, students, training, research and equipment; each school deploys only the modules it needs.",
+			responsibilities: [
+				"Built a graduation-audit rules engine that checks credits and requirements automatically, replacing manual review by academic staff.",
+				"Designed a modular RBAC system covering lecturers, students and admins across all modules.",
+			],
+			tags: [
+				"TypeScript",
+				"HonoJS",
+				"Next.js",
+				"Prisma",
+				"PostgreSQL",
+				"Redis",
+				"Kafka",
+			],
+		},
+		{
+			title: "Order Image Processing Service",
+			org: "Freelance",
+			period: "Aug 2025 – Oct 2025",
+			desc: "Backend that receives image orders, validates and processes images, and updates order status.",
+			responsibilities: [
+				"Built a Rust pipeline for concurrent upload, resize and watermarking with low, steady memory use under concurrent load.",
+				"Queued jobs through NATS so peak order volumes are buffered instead of dropped.",
+			],
+			tags: ["Rust", "NATS"],
 		},
 	];
 
@@ -133,56 +245,122 @@
 	const skillGroups = [
 		{
 			category: "Languages",
-			items: [
-				"Go (Golang)",
-				"TypeScript",
-				"JavaScript",
-				"Rust",
-				"Java",
-				"HTML",
-				"CSS / Tailwind",
-			],
+			items: ["TypeScript", "Go", "Rust", "Python"],
 		},
 		{
-			category: "Frameworks",
+			category: "Backend & Frameworks",
 			items: [
+				"Node.js",
 				"NestJS",
-				"SvelteKit",
-				"Spring Boot",
+				"HonoJS",
+				"Bun",
 				"Gin",
 				"Echo",
-				"Axum",
-				"NextJS",
-				"HonoJS",
+				"SvelteKit",
+				"FastAPI",
+				"REST API design",
+				"Microservices",
+				"Event-driven architecture",
 			],
 		},
 		{
-			category: "Databases & Message Queues",
+			category: "Data & Messaging",
 			items: [
-				"PostgreSQL",
-				"MongoDB",
+				"PostgreSQL (schema design, indexing)",
 				"Redis",
 				"Kafka",
 				"NATS",
-				"Prisma ORM",
+				"AWS SQS",
+				"DynamoDB",
+				"MongoDB",
+				"Prisma",
 				"TypeORM",
 			],
 		},
 		{
-			category: "DevOps & Architectures",
+			category: "Cloud & DevOps",
 			items: [
 				"Docker",
+				"Docker Compose",
 				"Kubernetes",
-				"AWS",
-				"Alibaba Cloud",
+				"Helm",
 				"GitHub Actions",
 				"Jenkins",
+				"AWS",
+				"AWS Lambda",
+				"Amazon S3",
+			],
+		},
+		{
+			category: "Reliability",
+			items: [
+				"DataDog",
+				"OpenTelemetry",
+				"Structured logging",
+				"Root-cause analysis",
+				"Health checks",
+				"Rolling updates",
+				"TDD (unit/E2E)",
+			],
+		},
+		{
+			category: "Leadership",
+			items: [
+				"Technical estimation",
+				"Cloud-cost evaluation",
+				"Code review",
 				"Clean Architecture",
-				"SOLID",
+				"AI-agent development workflow",
+				"LLM integration",
 			],
 		},
 	];
+
+	// Career Goal Data
+	const careerGoals = [
+		{
+			term: "Short term (1 year)",
+			goal: "Own end-to-end architecture of a multi-service product, document decisions as ADRs, earn AWS Solutions Architect – Associate.",
+		},
+		{
+			term: "Mid term (2–3 years)",
+			goal: "Lead cross-team design reviews and trade-offs on cost, scalability and security; earn AWS Solutions Architect – Professional.",
+		},
+		{
+			term: "Long term",
+			goal: "Work as a Solution Architect, turning business requirements into system and cloud designs across teams.",
+		},
+	];
 </script>
+
+<!-- A tool or technology tag, linked to its official site when it has one -->
+{#snippet tag(name: string, classes: string)}
+	{#if techLinks[name]}
+		<a
+			href={techLinks[name]}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="{classes} interactive-element underline-offset-2 hover:underline hover:text-brand-cyan"
+			>{name}</a
+		>
+	{:else}
+		<span class={classes}>{name}</span>
+	{/if}
+{/snippet}
+
+<!-- A company name, linked to its website when it is confirmed -->
+{#snippet company(name: string, org: string)}
+	{#if companyLinks[org]}
+		<a
+			href={companyLinks[org]}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="interactive-element underline underline-offset-4">{name}</a
+		>
+	{:else}
+		{name}
+	{/if}
+{/snippet}
 
 <!-- Hero Section -->
 <section
@@ -198,31 +376,23 @@
 	<p
 		class="mt-4 text-xl md:text-2xl font-semibold text-brand-purple dark:text-brand-cyan"
 	>
-		Middle Backend Engineer & Team Lead
+		Software Engineer
 	</p>
 
 	<p
 		class="mt-6 text-base md:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl"
 	>
-		Backend-focused Software Engineer with over 3 years of experience in
-		high-performance system development, particularly using <strong
-			>TypeScript</strong
-		>, <strong>Go</strong>, and <strong>Rust</strong>. I design scalable,
-		type-safe APIs, deploy cloud-native architectures, and automate delivery
-		pipelines.
-	</p>
-
-	<!-- Expected Salary capsule -->
-	<div
-		class="mt-6 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold glass-panel text-slate-700 dark:text-slate-200 border-brand-cyan/20 shadow-md"
-	>
-		<span class="text-brand-cyan">💰</span>
-		<span
-			>Expected Salary: <AuroraText class="font-extrabold"
-				>$1000 - $1200 NET</AuroraText
-			></span
+		Software Engineer with 4+ years building production backend systems in <strong
+			>Node.js/TypeScript</strong
 		>
-	</div>
+		and <strong>Go</strong>, including high-concurrency, event-driven services
+		(Kafka, NATS, SQS) on Kubernetes and AWS. Has built LLM features and uses AI
+		agents in daily development. Led 3-person backend teams at two companies,
+		owning architecture, estimation and cloud-cost decisions. Handles production
+		incidents by reviewing logs and traces, finding the root cause and fixing it
+		at the source instead of patching symptoms. Working toward a Solution
+		Architect role.
+	</p>
 
 	<!-- Quick info & Contacts grid -->
 	<div
@@ -352,26 +522,12 @@
 			</p>
 
 			<div class="flex flex-wrap gap-2 pt-2">
-				<span
-					class="text-xs px-2.5 py-1 rounded bg-black/5 dark:bg-white/5 border border-white/10 font-mono text-slate-600 dark:text-slate-300"
-					>SvelteKit</span
-				>
-				<span
-					class="text-xs px-2.5 py-1 rounded bg-black/5 dark:bg-white/5 border border-white/10 font-mono text-slate-600 dark:text-slate-300"
-					>SVG Paths</span
-				>
-				<span
-					class="text-xs px-2.5 py-1 rounded bg-black/5 dark:bg-white/5 border border-white/10 font-mono text-slate-600 dark:text-slate-300"
-					>TailwindCSS</span
-				>
-				<span
-					class="text-xs px-2.5 py-1 rounded bg-black/5 dark:bg-white/5 border border-white/10 font-mono text-slate-600 dark:text-slate-300"
-					>Cloudflare Pages</span
-				>
-				<span
-					class="text-xs px-2.5 py-1 rounded bg-black/5 dark:bg-white/5 border border-white/10 font-mono text-slate-600 dark:text-slate-300"
-					>Cloudflare D1</span
-				>
+				{#each sideProjectTags as name}
+					{@render tag(
+						name,
+						"text-xs px-2.5 py-1 rounded bg-black/5 dark:bg-white/5 border border-white/10 font-mono text-slate-600 dark:text-slate-300",
+					)}
+				{/each}
 			</div>
 
 			<div class="pt-4">
@@ -457,7 +613,7 @@
 			Work Experience
 		</h2>
 		<p class="mt-2 text-slate-500 dark:text-slate-400">
-			Over 3 years of engineering high-concurrency API platforms
+			4+ years building production backend systems
 		</p>
 	</div>
 
@@ -498,181 +654,74 @@
 			</svg>
 		</div>
 
-		<!-- Swantech Section -->
-		<div class="relative mb-16 reveal-on-scroll">
-			<!-- Marker node -->
+		{#each jobs as job, i}
 			<div
-				class="absolute left-[-31px] md:left-[-39px] top-1.5 w-5 h-5 rounded-full bg-[#060814] border-2 border-brand-cyan flex items-center justify-center shadow-lg"
+				id={jobId(job.org)}
+				class="scroll-mt-24 relative mb-16 last:mb-0 reveal-on-scroll"
 			>
-				<div class="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-ping"></div>
-			</div>
-
-			<div class="glass-card rounded-2xl p-6 border-white/20 spotlight-card">
+				<!-- Marker node: the current job pulses -->
 				<div
-					class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5"
+					class={[
+						"absolute left-[-31px] md:left-[-39px] top-1.5 w-5 h-5 rounded-full bg-[#060814] border-2 flex items-center justify-center shadow-lg",
+						i === 0 ? "border-brand-cyan" : "border-brand-purple",
+					]}
 				>
-					<div>
-						<h3 class="text-xl font-bold text-slate-900 dark:text-white">
-							Middle Backend Engineer (Team Lead)
-						</h3>
-						<p
-							class="text-sm font-semibold text-brand-purple dark:text-brand-cyan"
-						>
-							Swantech Technology., JSC
-						</p>
-					</div>
-					<span
-						class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-purple/10 text-brand-purple dark:text-brand-cyan border border-brand-cyan/20"
+					<div
+						class={[
+							"w-1.5 h-1.5 rounded-full",
+							i === 0 ? "bg-brand-cyan animate-ping" : "bg-brand-purple",
+						]}
+					></div>
+				</div>
+
+				<div class="glass-card rounded-2xl p-6 border-white/20 spotlight-card">
+					<div
+						class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5"
 					>
-						Mar 2025 – May 2026
-					</span>
-				</div>
-				<ul
-					class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside"
-				>
-					<li>
-						<strong>Monorepo Engineering:</strong> Designed and implemented a Typescript-based
-						monorepo (Turbo/pnpm), increasing microservice scaling rate and dropping
-						integrations overhead by 40%.
-					</li>
-					<li>
-						<strong>Database Reliability:</strong> Designed relational structures
-						using Prisma, utilizing PostgreSQL indexes to scale up transaction throughput
-						and query benchmarks.
-					</li>
-					<li>
-						<strong>Governance & SOLID:</strong> Implemented Clean Architecture templates
-						and strict TypeScript interfaces, driving down technical debt by 30%.
-					</li>
-					<li>
-						<strong>Team Governance:</strong> Structured tasks and held peer code
-						reviews for a 3-person engineering pod, conducting daily knowledge-sharing.
-					</li>
-				</ul>
-				<div class="mt-4 flex flex-wrap gap-1.5">
-					{#each ["Turbo Monorepo", "Pnpm", "HonoJS", "Prisma", "PostgreSQL", "Go", "Kafka", "Docker"] as tech}
+						<div>
+							<h3 class="text-xl font-bold text-slate-900 dark:text-white">
+								{job.role}
+							</h3>
+							<p
+								class="text-sm font-semibold text-brand-purple dark:text-brand-cyan"
+							>
+								{@render company(job.company, job.org)}
+							</p>
+						</div>
 						<span
-							class="text-[11px] font-mono px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-300 border border-white/10"
-							>{tech}</span
+							class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-purple/10 text-brand-purple dark:text-brand-cyan border border-brand-cyan/20"
 						>
-					{/each}
-				</div>
-			</div>
-		</div>
-
-		<!-- Song Phan Section -->
-		<div class="relative mb-16 reveal-on-scroll">
-			<div
-				class="absolute left-[-31px] md:left-[-39px] top-1.5 w-5 h-5 rounded-full bg-[#060814] border-2 border-brand-purple flex items-center justify-center shadow-lg"
-			>
-				<div class="w-1.5 h-1.5 rounded-full bg-brand-purple"></div>
-			</div>
-
-			<div class="glass-card rounded-2xl p-6 border-white/20 spotlight-card">
-				<div
-					class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5"
-				>
-					<div>
-						<h3 class="text-xl font-bold text-slate-900 dark:text-white">
-							Full Stack Engineer (Go & TS)
-						</h3>
-						<p
-							class="text-sm font-semibold text-brand-purple dark:text-brand-cyan"
-						>
-							Song Phan Technology., JSC
-						</p>
+							{job.period}
+						</span>
 					</div>
-					<span
-						class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-purple/10 text-brand-purple dark:text-brand-cyan border border-brand-purple/20"
-					>
-						Nov 2023 – Feb 2025
-					</span>
-				</div>
-				<ul
-					class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside"
-				>
-					<li>
-						<strong>API Concurrency:</strong> Engineered optimized REST endpoints
-						with Go (Gin), integrating Context configurations to trace requests and
-						streamline error logs.
-					</li>
-					<li>
-						<strong>Data Modelling:</strong> Maintained highly normalized schemas
-						via Prisma ORM, implementing relational logic for consistency between
-						app servers and database stores.
-					</li>
-					<li>
-						<strong>TDD Quality Control:</strong> Established core unit test structures,
-						securing over 80% code coverage across transaction systems.
-					</li>
-				</ul>
-				<div class="mt-4 flex flex-wrap gap-1.5">
-					{#each ["NestJS", "Prisma", "Go", "Gin", "PostgreSQL", "Redis", "Kafka", "Docker"] as tech}
-						<span
-							class="text-[11px] font-mono px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-300 border border-white/10"
-							>{tech}</span
-						>
-					{/each}
-				</div>
-			</div>
-		</div>
-
-		<!-- CMC Global Section -->
-		<div class="relative reveal-on-scroll">
-			<div
-				class="absolute left-[-31px] md:left-[-39px] top-1.5 w-5 h-5 rounded-full bg-[#060814] border-2 border-slate-500 flex items-center justify-center shadow-lg"
-			>
-				<div class="w-1.5 h-1.5 rounded-full bg-slate-500"></div>
-			</div>
-
-			<div class="glass-card rounded-2xl p-6 border-white/20 spotlight-card">
-				<div
-					class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5"
-				>
-					<div>
-						<h3 class="text-xl font-bold text-slate-900 dark:text-white">
-							Backend Developer
-						</h3>
-						<p
-							class="text-sm font-semibold text-brand-purple dark:text-brand-cyan"
-						>
-							CMC Global Company Limited
+					{#if job.highlight}
+						<p class="mt-3 text-sm italic text-slate-500 dark:text-slate-400">
+							Highlight project:
+							<a
+								href="#{projectId(job.highlight)}"
+								class="interactive-element underline underline-offset-4 text-brand-purple dark:text-brand-cyan"
+								>{job.highlight}</a
+							>
 						</p>
-					</div>
-					<span
-						class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-purple/10 text-brand-purple dark:text-brand-cyan border border-white/10"
+					{/if}
+					<ul
+						class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-outside pl-5"
 					>
-						Jun 2022 – Oct 2023
-					</span>
-				</div>
-				<ul
-					class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside"
-				>
-					<li>
-						<strong>Concurrency Migration:</strong> Shifted legacy synchronous workloads
-						to Go Goroutines and Channels, accelerating execution speeds.
-					</li>
-					<li>
-						<strong>Cloud Infrastructure:</strong> Containerized applications with
-						multi-stage Docker configurations and coordinated services in Kubernetes
-						clusters.
-					</li>
-					<li>
-						<strong>Telemetry Observability:</strong> Integrated DataDog and OpenTelemetry
-						parameters into AWS microservices for proactive status monitoring and
-						profiling.
-					</li>
-				</ul>
-				<div class="mt-4 flex flex-wrap gap-1.5">
-					{#each ["Go", "Gin", "NestJS", "TypeScript", "TypeORM", "DataDog", "AWS", "Kubernetes", "Jenkins"] as tech}
-						<span
-							class="text-[11px] font-mono px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-300 border border-white/10"
-							>{tech}</span
-						>
-					{/each}
+						{#each job.bullets as bullet}
+							<li>{bullet}</li>
+						{/each}
+					</ul>
+					<div class="mt-4 flex flex-wrap gap-1.5">
+						{#each job.tags as name}
+							{@render tag(
+								name,
+								"text-[11px] font-mono px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-300 border border-white/10",
+							)}
+						{/each}
+					</div>
 				</div>
 			</div>
-		</div>
+		{/each}
 	</div>
 </section>
 
@@ -685,34 +734,58 @@
 		<h2
 			class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white"
 		>
-			Other Projects
+			Highlight Projects
 		</h2>
 		<p class="mt-2 text-slate-500 dark:text-slate-400">
-			Production systems engineered for academic, logistics, and fintech
-			platforms
+			Sport analytics, payments, education and image processing
 		</p>
 	</div>
 
 	<div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
 		{#each projects as project}
 			<div
-				class="glass-card rounded-2xl p-6 border-white/20 spotlight-card flex flex-col justify-between reveal-on-scroll"
+				id={projectId(project.title)}
+				class="scroll-mt-24 glass-card rounded-2xl p-6 border-white/20 spotlight-card flex flex-col justify-between reveal-on-scroll"
 			>
 				<div>
 					<div class="flex justify-between items-start gap-1">
 						<h3 class="text-lg font-bold text-slate-900 dark:text-white">
-							{project.title}
+							{#if projectLinks[project.title]}
+								<a
+									href={projectLinks[project.title]}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="interactive-element underline underline-offset-4"
+									>{project.title}</a
+								>
+							{:else}
+								{project.title}
+							{/if}
 						</h3>
 						<span class="text-[10px] font-semibold text-slate-400 shrink-0"
 							>{project.period}</span
 						>
 					</div>
+					<p
+						class="text-xs font-semibold text-brand-purple dark:text-brand-cyan"
+					>
+						<!-- Refers back to the work experience entry, if there is one -->
+						{#if jobs.some((job) => job.org === project.org)}
+							<a
+								href="#{jobId(project.org)}"
+								class="interactive-element underline underline-offset-4"
+								>{project.org}</a
+							>
+						{:else}
+							{project.org}
+						{/if}
+					</p>
 					<p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
 						{project.desc}
 					</p>
 
 					<ul
-						class="mt-4 space-y-1.5 text-xs text-slate-600 dark:text-slate-400 list-disc list-inside"
+						class="mt-4 space-y-1.5 text-xs text-slate-600 dark:text-slate-400 list-disc list-outside pl-4"
 					>
 						{#each project.responsibilities as resp}
 							<li>{resp}</li>
@@ -721,11 +794,11 @@
 				</div>
 
 				<div class="mt-6 flex flex-wrap gap-1">
-					{#each project.tags as tag}
-						<span
-							class="text-[9px] font-mono px-2 py-0.5 rounded bg-brand-cyan/5 text-brand-cyan dark:text-brand-cyan border border-brand-cyan/10"
-							>{tag}</span
-						>
+					{#each project.tags as name}
+						{@render tag(
+							name,
+							"text-[9px] font-mono px-2 py-0.5 rounded bg-brand-cyan/5 text-brand-cyan dark:text-brand-cyan border border-brand-cyan/10",
+						)}
 					{/each}
 				</div>
 			</div>
@@ -758,14 +831,75 @@
 				</h3>
 				<div class="flex flex-wrap gap-2">
 					{#each group.items as skill}
-						<span
-							class="text-xs px-3 py-1.5 rounded-full bg-white/40 dark:bg-slate-950/20 text-slate-700 dark:text-slate-200 font-semibold border border-white/15 dark:border-white/5 shadow-sm transition-all hover:border-brand-cyan/30 hover:scale-105 duration-200"
-						>
-							{skill}
-						</span>
+						{@render tag(
+							skill,
+							"text-xs px-3 py-1.5 rounded-full bg-white/40 dark:bg-slate-950/20 text-slate-700 dark:text-slate-200 font-semibold border border-white/15 dark:border-white/5 shadow-sm transition-all hover:border-brand-cyan/30 hover:scale-105 duration-200",
+						)}
 					{/each}
 				</div>
 			</div>
 		{/each}
+	</div>
+</section>
+
+<!-- Career Goal -->
+<section
+	id="career-goal"
+	class="py-12 border-t border-white/10 dark:border-white/5"
+>
+	<div class="text-center mb-12 reveal-on-scroll">
+		<h2
+			class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white"
+		>
+			Career Goal: Solution Architect
+		</h2>
+	</div>
+
+	<div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+		{#each careerGoals as item}
+			<div
+				class="glass-card rounded-2xl p-6 border-white/20 spotlight-card reveal-on-scroll"
+			>
+				<h3
+					class="text-sm font-bold text-brand-purple dark:text-brand-cyan mb-2"
+				>
+					{item.term}
+				</h3>
+				<p class="text-sm text-slate-600 dark:text-slate-400">{item.goal}</p>
+			</div>
+		{/each}
+	</div>
+</section>
+
+<!-- Education & Certifications -->
+<section
+	id="education"
+	class="py-12 border-t border-white/10 dark:border-white/5"
+>
+	<div class="text-center mb-12 reveal-on-scroll">
+		<h2
+			class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white"
+		>
+			Education & Certifications
+		</h2>
+	</div>
+
+	<div
+		class="glass-panel rounded-2xl p-6 border-white/20 spotlight-card max-w-4xl mx-auto space-y-4 text-sm text-slate-600 dark:text-slate-400 reveal-on-scroll"
+	>
+		<div>
+			<div class="flex flex-col sm:flex-row justify-between gap-1">
+				<h3 class="font-bold text-slate-900 dark:text-white">
+					National Economics University – Information Technology
+				</h3>
+				<span class="text-xs font-semibold shrink-0">2019 – 2023</span>
+			</div>
+			<p>GPA: 3.3/4.0</p>
+		</div>
+		<p>
+			<strong class="text-slate-900 dark:text-white">English:</strong> Aptis B2 (CEFR),
+			British Council, May 2023: comfortable reading technical docs and working with
+			international clients
+		</p>
 	</div>
 </section>

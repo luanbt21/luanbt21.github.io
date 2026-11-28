@@ -193,7 +193,7 @@
 	<title>Luan Bui (Lucas) | Portfolio</title>
 	<meta
 		name="description"
-		content="Liquid glass portfolio of Luan Bui (Lucas) - Middle Backend Engineer & Team Lead"
+		content="Liquid glass portfolio of Luan Bui (Lucas) - Software Engineer building backend systems with Node.js/TypeScript and Go"
 	/>
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link

@@ -2,117 +2,119 @@
 
 ## Software Engineer
 
-📞 [0966006367](tel:0966006367) 📧 [luanbt21@gmail.com](mailto:luanbt21@gmail.com) ![][image1][https://github.com/luanbt21](https://github.com/luanbt21) Hanoi, Vietnam
+📞 [0966006367](tel:0966006367) · 📧 [luanbt21@gmail.com](mailto:luanbt21@gmail.com) · [github.com/luanbt21](https://github.com/luanbt21) · Hanoi, Vietnam
 
-### **ABOUT**
+## Summary
 
-Backend-focused Software Engineer with over 3 years of experience in high-performance system development, particularly using TypeScript, Go, and Rust. I thoroughly analyze business requirements to design and implement optimal, scalable APIs. Able to deploy cloud-native applications (AWS, Alibaba Cloud), and implement automation technologies. Highly logical, responsible, and passionate about programming, with a focus on researching and solving complex problems.
+Software Engineer with 4+ years building production backend systems in **Node.js/TypeScript** and **Go**, including high-concurrency, event-driven services (Kafka, NATS, SQS) on Kubernetes and AWS. Has built LLM features and uses AI agents in daily development. Led 3-person backend teams at two companies, owning architecture, estimation and cloud-cost decisions. Handles production incidents by reviewing logs and traces, finding the root cause and fixing it at the source instead of patching symptoms. Working toward a Solution Architect role.
 
-### **EDUCATION**
+## Skills
 
-**National Economics University (2019-2023)**
+| Category                 | Technologies                                                                                                                                                                                                                                                                                                                                                            |
+| :----------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Languages**            | [TypeScript](https://www.typescriptlang.org/), [Go](https://go.dev/), [Rust](https://www.rust-lang.org/), [Python](https://www.python.org/)                                                                                                                                                                                                                             |
+| **Backend & Frameworks** | [Node.js](https://nodejs.org/), [NestJS](https://nestjs.com/), [HonoJS](https://hono.dev/), [Bun](https://bun.sh/), [Gin](https://gin-gonic.com/), [Echo](https://echo.labstack.com/), [SvelteKit](https://svelte.dev/docs/kit), [FastAPI](https://fastapi.tiangolo.com/), REST API design, microservices, event-driven architecture                                    |
+| **Data & messaging**     | [PostgreSQL (schema design, indexing)](https://www.postgresql.org/), [Redis](https://redis.io/), [Kafka](https://kafka.apache.org/), [NATS](https://nats.io/), [AWS SQS](https://aws.amazon.com/sqs/), [DynamoDB](https://aws.amazon.com/dynamodb/), [MongoDB](https://www.mongodb.com/), [Prisma](https://www.prisma.io/), [TypeORM](https://typeorm.io/)              |
+| **Cloud & DevOps**       | [Docker](https://www.docker.com/), [Docker Compose](https://docs.docker.com/compose/), [Kubernetes](https://kubernetes.io/), [Helm](https://helm.sh/), [GitHub Actions](https://github.com/features/actions), [Jenkins](https://www.jenkins.io/), [AWS](https://aws.amazon.com/), [AWS Lambda](https://aws.amazon.com/lambda/), [Amazon S3](https://aws.amazon.com/s3/) |
+| **Reliability**          | [DataDog](https://www.datadoghq.com/), [OpenTelemetry](https://opentelemetry.io/), structured logging, root-cause analysis, health checks, rolling updates, TDD (unit/E2E)                                                                                                                                                                                              |
+| **Leadership**           | Technical estimation, cloud-cost evaluation, code review, Clean Architecture, AI-agent development workflow, LLM integration                                                                                                                                                                                                                                            |
 
-**Major: Information Technology** **GPA: 3.3/4.0**
+## Work Experience
 
-### **SKILLS**
+### [LYRAX TECHNOLOGY JSC](https://www.lyraxgroup.com/)
 
-| Full-Stack(Typescript)             | Architected 100% Type-safe systems, eliminating major runtime exceptions and accelerating feature delivery.                                           |
-| :--------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Go (Golang) Development            | Engineering high-concurrency backend services utilizing Goroutines, Channels, and the standard library to build resilient, low-latency microservices. |
-| Database Design & Optimization     | Designing scalable schemas and optimizing complex queries for PostgreSQL; proficient in Prisma ORM for type-safe data access.                         |
-| Orchestration & Containers         | Managing distributed systems with Kubernetes and Docker, including writing optimized multi-stage Dockerfiles and managing cluster resources.          |
-| CI/CD & DevOps Automation          | Establishing automated deployment pipelines (GitHub Actions/Jenkins) to ensure seamless, Zero-Downtime releases and high code quality.                |
-| System Design & Clean Architecture | Implementing Clean Architecture and SOLID principles to ensure modularity, maintainability, and clear separation of concerns in backend systems.      |
-| Technical Mentorship               | Championing technical excellence by conducting deep code reviews, establishing coding standards, and mentoring peers and modern toolchains.           |
+**Full Stack Engineer (Team Lead)**  
+_May 2026 – Present_ · Highlight project: [Sport Analysis Platform](#sport-analysis-platform)
 
-### **CERTIFICATIONS**
+- Designed a serverless architecture on AWS (Lambda, S3, SQS, DynamoDB) and estimated build effort and monthly cloud cost before development, choosing pay-per-use services so cost grows only with the number of matches processed.
+- Led 3 developers: split work into tasks, reviewed every pull request and reported milestones to stakeholders.
+- Set up the Python toolchain (uv, ruff) and an AI-agent workflow for spec analysis, code generation and tests, so lint, format and test checks run on every commit.
 
-- Aptis B2 | British Council (May 2023\)
+### [SWANTECH TECHNOLOGY JSC](https://swantech.vn/)
 
-- Back End Development and APIs | FreeCodeCamp (Sep 2021\)
+**Backend Engineer (Team Lead)**  
+_Mar 2025 – May 2026_ · Highlight project: [Academy School Management](#academy-school-management)
 
-- JavaScript Algorithms and Data Structures | FreeCodeCamp (Sep 2021\)
+- Designed a TypeScript monorepo (Turborepo, pnpm, Bun, HonoJS, Prisma) with shared types across 4 core services (training management, question bank, student portal, records management) and several satellite services, so API contract changes fail at compile time instead of in production.
+- Designed a PostgreSQL schema of ~200 tables (core entities and relations) with Prisma, adding indexes on the main query paths.
+- Turned academic processes into technical specs with Product Owners and led a 3-person team to deliver them on schedule.
 
-### **WORK EXPERIENCE**
+### SONG PHAN TECHNOLOGY JSC
 
-#### **SWANTECH TECHNOLOGY., JSC | _Mar 2025 – May 2026_**
+**Full Stack Engineer**  
+_Nov 2023 – Feb 2025_
 
-**Position: Middle Backend Engineer (Team lead)**
+- Built REST APIs in NestJS and Go (Gin) with request-context middleware that traces every request end to end.
+- Built a Kafka-based event pipeline that tracks goods movement and stock levels in real time across multiple warehouses.
+- Introduced TDD and kept unit/E2E coverage above 80% on core modules.
+- Built an online exam platform with real-time progress tracking and randomized question sets to prevent cheating.
 
-- **Distributed Systems Architecture:** Designed and spearheaded a Typescript-based monorepo using Turbo/pnpm, enabling rapid scaling of microservices and reducing cross-service integration time by 40%.
-- **Database Reliability:** Engineered complex PostgreSQL schemas with Prisma, implementing indexing strategies that maintained query performance.
-- **Technical Governance:** Established a standardized "Clean Architecture" framework across the team, resulting in a 30% reduction in technical debt and a 100% Type-safe development environment.
-- **Business analysis:** Collaborated with Product Owners to define project scope and translate complex business requirements into technical specifications.
-- **Leading:** Managed and allocated tasks for a 3-person team, ensuring project timelines and high-quality deliverables were met. Knowledge sharing with team members.
+### [CMC GLOBAL COMPANY LIMITED](https://cmcglobal.com.vn/)
 
-**Used technologies**: Monorepo(Turbo, Pnpm, Bun, HonoJS, NextJS, Prisma), Go, Postgres, Redis, Kafka, Docker
+**Backend Developer**  
+_Jun 2022 – Oct 2023_ · Highlight project: [Online Payment (Boost Malaysia)](#online-payment-boost-malaysia)
 
----
+- Rewrote synchronous legacy jobs as Go worker pools, so jobs run in parallel and no longer block API requests.
+- Traced production incidents through DataDog and OpenTelemetry to their root cause and fixed them at the source so the same issues did not come back.
+- Deployed services to AWS on Kubernetes with Helm and Jenkins, using health checks and rolling updates for zero-downtime releases.
 
-#### **SONG PHAN TECHNOLOGY., JSC | _Nov 2023 – Feb 2025_**
+## Highlight Projects
 
-**Position: Full Stack Engineer (Go & TypeScript)**
+### Sport Analysis Platform
 
-- **API Performance Tuning:** Leveraged Go (Gin) to build high-performance RESTful APIs, utilizing context management and middleware for efficient request tracing and error handling.
-- **Data Integrity & Modeling:** Developed highly-normalized relational models using Prisma, ensuring seamless data synchronization between core business logic and persistence layers.
-- **Quality Standards:** Championed Test-Driven Development (TDD) and established a comprehensive testing suite (Unit/E2E), maintaining over 80% code coverage for critical financial modules.
+_[Lyrax](#lyrax-technology-jsc) · May 2026 – Present_
 
-**Used technologies**: NestJS, Prisma, Go, Gin, Postgres, Redis, Kafka, NextJS, Ant Design, Docker
+Handball video analysis platform that turns events from computer vision, speech-to-text, hotkeys and button maps into statistics, tactical insights and video highlights.
 
----
+**Stack:** [FastAPI](https://fastapi.tiangolo.com/), [TanStack Router](https://tanstack.com/router), [TanStack Query](https://tanstack.com/query), [AWS Lambda](https://aws.amazon.com/lambda/), [S3](https://aws.amazon.com/s3/), [SQS](https://aws.amazon.com/sqs/), [DynamoDB](https://aws.amazon.com/dynamodb/), [Go](https://go.dev/), [FFmpeg](https://ffmpeg.org/), LLM
 
-#### **CMC GLOBAL COMPANY LIMITED | _Jun 2022 – Oct 2023_**
+- Designed the event ingestion flow (SQS → Lambda → DynamoDB) that merges automatic and manual inputs into one match timeline, queuing bursts during live matches instead of losing events.
+- Built statistics, win-rate prediction and LLM-written match summaries shown in interactive charts.
+- Built a Go + FFmpeg highlight export service that reads only the needed byte ranges from S3 instead of downloading full match videos.
 
-**Position: Backend Developer**
+### Online Payment (Boost Malaysia)
 
-- **Legacy Modernization:** Identified and optimized critical system bottlenecks by migrating synchronous legacy processes to Go’s concurrency model, drastically increasing system throughput.
-- **Infrastructure Management:** Deployed containerized applications using Docker and Kubernetes, managing service health via DataDog and OpenTelemetry for full-stack observability.
-- **Scalable API Design:** Built and maintained RESTful APIs under Clean Architecture patterns, ensuring high availability and strict separation of concerns for AWS-hosted services.
+_[CMC Global](#cmc-global-company-limited) · Jul 2022 – Oct 2023_ · [Product page](https://myboost.co/business/boost-merchant-wallet)
 
-**Used technologies**: Go, Gin, NestJS, Typescript, TypeORM, Postman, Data Dog, Postgres, Kafka, AWS, Docker, K8s, Jenkins, Helm
+Merchant wallet for Malaysian SMEs accepting payments from DuitNow, e-wallets, local banks and Tap-to-Phone.
 
----
+**Stack:** [Go](https://go.dev/), [Gin](https://gin-gonic.com/), [NestJS](https://nestjs.com/), [PostgreSQL](https://www.postgresql.org/), [Kafka](https://kafka.apache.org/), [AWS](https://aws.amazon.com/), [Kubernetes](https://kubernetes.io/)
 
-### **PROJECTS**
+- Integrated Paynet (DuitNow) and Gkash gateways so merchants accept payments from other wallets and local banks through one payment link.
 
-#### **Academy School Management | _Mar 2025 – May 2026_**
+### Academy School Management
 
-**Description:** a platform for schools and academies, making management convenient. It has many modules, which can be used to manage: lecturers, students, training progress, scientific research and equipment. Depending on needs, it can be deployed more or less.  
-**Key responsibility**:
+_[Swantech](#swantech-technology-jsc) · Mar 2025 – May 2026_
 
-- Analyzed and digitized complex academic processes, including curriculum design, course registration, and thesis management, ensuring high system reliability.
-- Engineered an automated graduation auditing engine and diploma management system, reducing manual administrative overhead by implementing strict business rule validation.
-- ## Designed a modular RBAC (Role-Based Access Control) system to manage permissions for lecturers, students, and admins.
+Modular platform for universities and academies covering lecturers, students, training, research and equipment; each school deploys only the modules it needs.
 
-#### **Order Image Processing Service | _Aug 2025 \- Oct 2025_**
+**Stack:** [TypeScript](https://www.typescriptlang.org/), [HonoJS](https://hono.dev/), [Next.js](https://nextjs.org/), [Prisma](https://www.prisma.io/), [PostgreSQL](https://www.postgresql.org/), [Redis](https://redis.io/), [Kafka](https://kafka.apache.org/)
 
-**Description**: An automated backend solution that manages the entire lifecycle of image-based orders. The service is responsible for receiving client requests, validating and processing images, and updating order statuses seamlessly.
+- Built a graduation-audit rules engine that checks credits and requirements automatically, replacing manual review by academic staff.
+- Designed a modular RBAC system covering lecturers, students and admins across all modules.
 
-**Key responsibility**:
+### Order Image Processing Service
 
-- Built a Rust-based image processing pipeline to handle concurrent uploads, resizing, and watermark injection with minimal memory footprint.
-- Integrated a message queue (NATS) to manage image processing tasks, ensuring system resilience during peak order volumes.
+_Freelance · Aug 2025 – Oct 2025_
 
----
+Backend that receives image orders, validates and processes images, and updates order status.
 
-#### **Online Test | _Nov 2024 – Feb 2025_**
+**Stack:** [Rust](https://www.rust-lang.org/), [NATS](https://nats.io/)
 
-**Description**: An examination platform, supports a wide range of question types. Key features include import/export question, time limits, automatic and manual grading, progress tracking, result analytics.
+- Built a Rust pipeline for concurrent upload, resize and watermarking with low, steady memory use under concurrent load.
+- Queued jobs through NATS so peak order volumes are buffered instead of dropped.
 
-**Key responsibility**: Engineered a real-time progress tracking feature and randomized question bank generator to prevent academic dishonesty.
+## Career Goal: Solution Architect
 
----
+- **Short term (1 year):** Own end-to-end architecture of a multi-service product, document decisions as ADRs, earn AWS Solutions Architect – Associate.
+- **Mid term (2–3 years):** Lead cross-team design reviews and trade-offs on cost, scalability and security; earn AWS Solutions Architect – Professional.
+- **Long term:** Work as a Solution Architect, turning business requirements into system and cloud designs across teams.
 
-#### **Warehouse management | _Nov 2023 – Oct 2024_**
+## Education & Certifications
 
-**Description**: The application helps manage goods and equipment in the warehouse effectively. Allows tracking of import \- export history, transfers between warehouses, and real-time inventory management.
+**National Economics University – Information Technology** _(2019 – 2023)_  
+GPA: 3.3/4.0
 
-**Key responsibility**: developed an asynchronous event-driven architecture to track goods movement, status changes, and maintenance logs across multiple warehouse locations.
-
----
-
-#### **Online Payment (for Boost Malaysia) | _Jul 2022 – Oct 2023_**
-
-**Description:** digital wallet for Malaysian merchants/SME businesses to receive payments from their customers. Besides, it allows merchants to accept payments from other digital wallets and apps (Duit Now, e-wallets, local banks, TaptoPhone Payment,…) with their integrated payment link.
-
-**Key responsibilities:** Integration with third-party payments (Paynet, Gkash).
+- **English:** Aptis B2 (CEFR), British Council, May 2023: comfortable reading technical docs and working with international clients
+- **Back End Development and APIs** - FreeCodeCamp _(Sep 2021)_
+- **JavaScript Algorithms and Data Structures** - FreeCodeCamp _(Sep 2021)_
