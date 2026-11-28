@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 	import "./layout.css";
-	import AnimatedThemeToggler from "$lib/components/magic/animated-theme-toggler/animated-theme-toggler.svelte";
-	import AiBadge from "$lib/AiBadge.svelte";
-	import favicon from "$lib/assets/favicon.svg";
+	import AnimatedThemeToggler from "#lib/components/magic/animated-theme-toggler/animated-theme-toggler.svelte";
+	import AiBadge from "#lib/AiBadge.svelte";
+	import favicon from "#lib/assets/favicon.svg";
 	import { ModeWatcher } from "mode-watcher";
-	import { ScrollProgress } from "$lib/components/magic/scroll-progress";
+	import { ScrollProgress } from "#lib/components/magic/scroll-progress/index.js";
 
 	let { children } = $props();
 

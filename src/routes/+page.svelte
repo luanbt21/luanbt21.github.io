@@ -1,6 +1,6 @@
 <script lang="ts">
-	import AuroraText from "$lib/components/magic/aurora-text/aurora-text.svelte";
-	import { companyLinks, projectLinks, techLinks } from "$lib/links";
+	import AuroraText from "#lib/components/magic/aurora-text/aurora-text.svelte";
+	import { companyLinks, projectLinks, techLinks } from "#lib/links.js";
 	import { onMount } from "svelte";
 
 	// State for the scroll-driven SVG line

@@ -1,9 +1,15 @@
 packages:
   - "."
 
+engineStrict: true
+
 allowBuilds:
   "@tailwindcss/oxide": true
   esbuild: true
 
-minimumReleaseAgeExclude:
-  - '@sveltejs/kit@2.68.0'
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
+
+overrides:
+  vite@*: "catalog:"

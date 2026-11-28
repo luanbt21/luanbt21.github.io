@@ -2,11 +2,19 @@ import { mdsvex } from "mdsvex";
 import tailwindcss from "@tailwindcss/vite";
 import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
-import { defineConfig } from "vite";
+import { defineConfig, lazyPlugins } from "vite-plus";
 
 export default defineConfig({
-  plugins: [
+  fmt: {},
+  lint: {
+    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+    rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+    options: { typeAware: true, typeCheck: true },
+  },
+  plugins: lazyPlugins(() => [
     tailwindcss(),
+    // mdsvex must run before SvelteKit so documents are compiled to Svelte first.
+    mdsvex({ extensions: [".svx", ".md"] }),
     sveltekit({
       compilerOptions: {
         // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
@@ -17,9 +25,8 @@ export default defineConfig({
       adapter: adapter({
         fallback: "404.html",
       }),
-      preprocess: [mdsvex({ extensions: [".svx", ".md"] })],
       extensions: [".svelte", ".svx", ".md"],
-      experimental: { remoteFunctions: true, handleRenderingErrors: true },
+      experimental: { remoteFunctions: true },
     }),
-  ],
+  ]),
 });
